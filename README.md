@@ -36,7 +36,7 @@ cp .env.example .env       # fill ANTHROPIC_API_KEY and LANGCHAIN_API_KEY
 ### 2. Add papers manually
 
 Download PDFs from arXiv or Google Scholar and place them in `data/papers/`.
-Recommended papers to cover (search by title):
+The paper list I used:
 
 | Topic | Paper |
 |---|---|
@@ -76,6 +76,7 @@ python -c "from datasets import load_dataset; load_dataset('open-llm-leaderboard
 
 ```bash
 make ingest    # chunk PDFs → embed → ChromaDB (~2 min)
+# now open two terminals and then open each one in each of the terminal 
 make run       # FastAPI on :8000
 make ui        # Streamlit on :8501 (separate terminal)
 ```
@@ -125,7 +126,7 @@ rm eval/judge_cache.json && make eval
 | Answer Relevancy | 0.38 | 0.96 |
 | Context Recall | 0.22 | 0.54 |
 
-*Relevant only: excludes questions where no matching paper exists in the corpus.
+*Relevant only: excludes questions where no matching paper exists in the corpus. (I did this because I didn't download all the papers)
 
 ## Tests
 
@@ -134,12 +135,10 @@ make test                             # unit tests (no ChromaDB required)
 pytest tests/ -v -m integration      # requires ingest + running API
 ```
 
-## Models & Cost
+## Models
 
 | Role | Model |
 |---|---|
 | Routing + cheap calls | `claude-haiku-4-5-20251001` |
 | Answer synthesis | `claude-sonnet-4-6` |
 | Embeddings | `BAAI/bge-small-en-v1.5` (local, ~120MB) |
-
-Estimated API cost for development + evaluation: ~$3–6.
