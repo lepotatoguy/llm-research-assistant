@@ -1,0 +1,62 @@
+[
+  {
+    "question": "What is the key innovation of FlashAttention?",
+    "ground_truth": "FlashAttention uses tiling to reduce HBM memory reads/writes, making attention IO-aware and avoiding storing the full NxN attention matrix."
+  },
+  {
+    "question": "What problem does PagedAttention solve in vLLM?",
+    "ground_truth": "PagedAttention eliminates memory fragmentation in KV cache by storing KV cache in non-contiguous paged blocks, enabling higher GPU memory utilization."
+  },
+  {
+    "question": "How does QLoRA reduce memory usage compared to LoRA?",
+    "ground_truth": "QLoRA quantizes the frozen base model weights to 4-bit NF4 while keeping LoRA adapter weights in bfloat16, drastically reducing GPU memory."
+  },
+  {
+    "question": "What is the core idea behind LoRA for fine-tuning large language models?",
+    "ground_truth": "LoRA freezes the pre-trained model weights and injects trainable low-rank decomposition matrices into each layer, greatly reducing the number of trainable parameters."
+  },
+  {
+    "question": "What does GPTQ use to compress model weights?",
+    "ground_truth": "GPTQ uses one-shot weight quantization based on an approximate second-order information (Hessian matrix) to quantize weights to 3 or 4 bits with minimal accuracy loss."
+  },
+  {
+    "question": "How does AWQ differ from GPTQ in its quantization approach?",
+    "ground_truth": "AWQ identifies and protects salient weights (1% of channels) that are important to model accuracy before quantization, skipping quantization for those weights rather than using second-order calibration."
+  },
+  {
+    "question": "What is the main contribution of FlashAttention-2 over FlashAttention?",
+    "ground_truth": "FlashAttention-2 improves parallelism and work partitioning across GPU thread blocks and warps, achieving roughly 2x the throughput of FlashAttention on the same hardware."
+  },
+  {
+    "question": "What architectural innovation does Mistral 7B introduce?",
+    "ground_truth": "Mistral 7B uses grouped-query attention (GQA) for faster inference and sliding window attention (SWA) to efficiently handle long sequences."
+  },
+  {
+    "question": "What is the key idea behind Chain-of-Thought prompting?",
+    "ground_truth": "Chain-of-Thought prompting elicits multi-step reasoning in language models by including intermediate reasoning steps as examples in the prompt, improving performance on complex reasoning tasks."
+  },
+  {
+    "question": "How does Tree of Thoughts extend Chain-of-Thought reasoning?",
+    "ground_truth": "Tree of Thoughts frames problem solving as a search over a tree of coherent language sequences (thoughts), allowing the model to explore multiple reasoning paths and backtrack, rather than following a single linear chain."
+  },
+  {
+    "question": "What is LongLoRA and how does it extend context length efficiently?",
+    "ground_truth": "LongLoRA extends context length of LLMs efficiently by combining shifted sparse attention (S2-Attn) during fine-tuning with LoRA, allowing long-context fine-tuning with much less compute than full fine-tuning."
+  },
+  {
+    "question": "What problem does LLMLingua address and how?",
+    "ground_truth": "LLMLingua addresses prompt length reduction by using a small language model to identify and remove unimportant tokens from long prompts, achieving up to 20x compression while preserving task performance."
+  },
+  {
+    "question": "What is the Mixtral MoE architecture and its key advantage?",
+    "ground_truth": "Mixtral uses a sparse mixture-of-experts architecture where each token is routed to only 2 of 8 expert feedforward layers, giving it the quality of a large model but the inference cost of a smaller one."
+  },
+  {
+    "question": "What is OLMo and what makes it different from other LLMs?",
+    "ground_truth": "OLMo is a fully open language model that releases not just weights but also training data, training code, and intermediate checkpoints, enabling reproducible research on LLM training dynamics."
+  },
+  {
+    "question": "What are the main efficiency claims of the Phi-3 model family?",
+    "ground_truth": "Phi-3 models achieve strong benchmark performance relative to their small size (3.8B parameters) through high-quality curated training data, demonstrating that data quality can compensate for reduced scale."
+  }
+]
