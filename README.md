@@ -6,7 +6,7 @@ A hybrid RAG system that routes queries to one of two branches:
 - **Table branch:** pandas agent over Open LLM Leaderboard CSV → Claude Haiku answer with data
 - **Hybrid branch:** combines both when the question needs paper context and benchmark scores
 
-One FastAPI endpoint. One Streamlit UI. LLM-as-judge evaluation on the document branch. LangSmith tracing throughout.
+One FastAPI endpoint. One Streamlit UI. LLM-as-judge evaluation on the document branch. LangSmith tracing throughout. Primarily built to assist on LLM efficiency based research papers (to change, go to app/chain.py to change the prompt)
 
 ## Architecture
 
@@ -135,10 +135,18 @@ make test                             # unit tests (no ChromaDB required)
 pytest tests/ -v -m integration      # requires ingest + running API
 ```
 
-## Models
+## Tech Stack
 
-| Role | Model |
+| Category | Technology |
 |---|---|
-| Routing + cheap calls | `claude-haiku-4-5-20251001` |
-| Answer synthesis | `claude-sonnet-4-6` |
-| Embeddings | `BAAI/bge-small-en-v1.5` (local, ~120MB) |
+| **LLM** | Anthropic Claude API (`claude-sonnet-4-6`, `claude-haiku-4-5-20251001`) |
+| **Embeddings** | `BAAI/bge-small-en-v1.5` via `sentence-transformers` (local, ~120MB) |
+| **Vector store** | ChromaDB (local, no server needed) |
+| **RAG framework** | LangChain (`langchain`, `langchain-anthropic`, `langchain-community`) |
+| **PDF loading** | PyPDF via `langchain-community` |
+| **Table agent** | LangChain pandas agent (`langchain-experimental`) |
+| **API** | FastAPI + Uvicorn |
+| **UI** | Streamlit |
+| **Evaluation** | LLM-as-judge (Claude Haiku) — faithfulness, answer relevancy, context recall |
+| **Tracing** | LangSmith (optional) |
+| **Environment** | Conda + Python 3.11 |
