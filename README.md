@@ -1,5 +1,13 @@
 # Hybrid RAG — LLM Research Assistant
 
+## Problem Statement
+
+Research questions about LLMs rarely fit a single retrieval pattern. Some questions need a paper ("what is the key innovation of FlashAttention?") — answered by dense retrieval over PDFs. Others need benchmark data ("which sub-7B model scores highest on MMLU?") — answered by querying a structured leaderboard CSV. A standard RAG pipeline assumes one knowledge source and one retrieval strategy, so it either misses the structured data entirely or drowns numerical questions in prose from papers.
+
+This system solves that by routing each query to the appropriate branch before retrieval: document-only, table-only, or hybrid when both paper context and benchmark scores are needed. Routing is decided by a fast LLM classifier, keeping the expensive Sonnet calls reserved for answer synthesis. The result is a single endpoint that handles the full range of LLM research queries without forcing every question through the same retrieval path.
+
+## Overview
+
 A hybrid RAG system that routes queries to one of two branches:
 
 - **Document branch:** dense retrieval over arXiv LLM-efficiency PDFs → Claude Sonnet answer with citations
